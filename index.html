@@ -6,42 +6,23 @@
     <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
     <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
     <style>
-      .a-canvas {
-        width: 100% !important;
-        height: 100% !important;
-      }
-      video {
+      * { margin: 0; padding: 0; }
+      canvas { width: 100vw !important; height: 100vh !important; }
+      video { 
+        width: 100vw !important; 
+        height: 100vh !important;
         object-fit: cover !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
       }
     </style>
-    <script>
-      AFRAME.registerComponent('force-camera', {
-        init: function () {
-          navigator.mediaDevices.getUserMedia({
-            video: {
-              facingMode: { exact: 'environment' },
-              width: { ideal: 1280 },
-              height: { ideal: 720 }
-            }
-          }).then(function(stream) {
-            var video = document.querySelector('video');
-            if (video) {
-              video.srcObject = stream;
-            }
-          });
-        }
-      });
-    </script>
   </head>
   <body style="margin: 0; overflow: hidden;">
     <a-scene
       vr-mode-ui="enabled: false"
       embedded
-      force-camera
-      arjs="sourceType: webcam; videoTexture: true; debugUIEnabled: false;"
-      renderer="logarithmicDepthBuffer: true;"
-      webkit-playsinline
-      playsinline>
+      arjs="sourceType: webcam; videoTexture: true; debugUIEnabled: false; facingMode: environment;">
 
       <a-marker preset="hiro">
         <a-entity
