@@ -24,9 +24,11 @@
             </a-assets>
 
                 <a-entity
+                    look-at="[gps-camera]"
+                    animation-mixer="loop: repeat"
                     gltf-model="#animated-asset"
-                    scale="1 1 1"
-                    gps-entity-place="latitude: 51.796303977814894; longitude: 10.45872478745878;"
+                    scale="0.12877509131540193 0.12877509131540193 0.12877509131540193"
+                    gps-entity-place="latitude: 51.80061011185357; longitude: 10.447298577055337;"
                 ></a-entity>
 
             <a-camera gps-camera rotation-reader></a-camera>
